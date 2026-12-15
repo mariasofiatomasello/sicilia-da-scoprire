@@ -1,0 +1,1936 @@
+/* =========================================================
+   SICILIA DA SCOPRIRE — un unico CSS per tutte le pagine
+   (home, destinazioni, esperienze, itinerari, tour, città)
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  --cream: #f5f2ea;
+  --cream2: #ece8dd;
+  --paper: #fff;
+  --band: #e6ecee;
+  --blue: #265474;
+  --text: #4a6173;
+  --muted: #7a8c98;
+  --gold: #f0c657;
+  --gold-d: #b98a1f;
+  --line: #e1dccf;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+--wave-hero: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0H42C30 8 27 19 30 31C33 43 39 51 35 63C31 76 21 89 14 100H100Z'/%3E%3C/svg%3E");
+  --wave-banner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H80C92 14 74 30 84 48C94 66 96 84 88 100H0Z'/%3E%3C/svg%3E");
+  --sicily: url("../Img/sicilia.svg");
+  /* layout: margine laterale minimo 30px, larghezza massima del contenuto */
+  --gutter: clamp(30px, 3vw, 48px);
+  --wrap-max: 1760px;
+  /* scala tipografica e altezza hero: modifica qui per cambiare tutto il sito */
+  --fs-h1: clamp(30px, 3.2vw, 44px);
+  /* titolo principale degli hero */
+  --fs-h2: clamp(22px, 2.1vw, 28px);
+  /* titoli di sezione */
+  --hero-h: clamp(300px, 36vw, 560px);
+  /* altezza degli hero delle pagine interne (proporzionale alla larghezza) */
+  --space: clamp(56px, 6vw, 88px);
+  /* distanza verticale tra le sezioni */
+  --edge-classic: max(48px, calc((100% - 1252px) / 2));
+  /* margine laterale delle pagine con card larghe 1252px */
+  --edge: max(var(--gutter), calc((100% - var(--wrap-max)) / 2))
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+img {
+  display: block;
+  max-width: 100%
+}
+
+input,
+select {
+  font-family: inherit
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  color: var(--blue);
+  font-weight: 500
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px
+}
+
+.wrap {
+  width: min(var(--wrap-max), calc(100% - 2 * var(--gutter)));
+  margin: 0 auto
+}
+
+/* sezioni con le card di destinazioni ed esperienze: larghezza di prima */
+
+.wrap.wrap-classic {
+  width: min(1252px, calc(100% - 96px))
+}
+
+.ico {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none
+}
+
+/* ---------- header / footer ---------- */
+
+.site-header {
+  height: 64px;
+  padding: 0 var(--edge);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 242, 234, .95);
+  backdrop-filter: blur(10px)
+}
+
+.brand,
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--serif);
+  color: var(--blue);
+  font-weight: 600;
+  letter-spacing: .05em;
+  font-size: 15px;
+  line-height: 1.1
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(240, 198, 87, .3);
+  flex: none
+}
+
+.main-nav {
+  display: flex;
+  gap: 40px;
+  justify-self: end
+}
+
+.main-nav a {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  border-bottom-color: var(--gold)
+}
+
+.main-nav a:hover {
+  color: var(--gold-d)
+}
+
+.menu-toggle {
+  display: none;
+  justify-self: end;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--blue);
+  cursor: pointer
+}
+
+.site-footer {
+  margin-top: 56px;
+  padding: 28px var(--edge);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center
+}
+
+.footer-links {
+  display: flex;
+  gap: 44px
+}
+
+.footer-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000
+}
+
+.footer-brand {
+  justify-self: end
+}
+
+.footer-brand small {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 9px;
+  letter-spacing: .04em;
+  color: var(--muted)
+}
+
+.span {
+  margin-right: 50px
+}
+
+/* ---------- elementi comuni ---------- */
+
+.eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px
+}
+
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 22px
+}
+
+.sec-head h2,
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2
+}
+
+.link-arrow {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  border-bottom: 1px solid var(--blue);
+  padding-bottom: 2px;
+  white-space: nowrap
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--blue);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s
+}
+
+.btn:hover {
+  background: #f6d576
+}
+
+.lead {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--blue);
+  max-width: 440px
+}
+
+.section {
+  padding: var(--space) 0 0
+}
+
+.band {
+  background: var(--band);
+  padding: 40px 0;
+  margin-top: var(--space)
+}
+
+/* ---------- card ---------- */
+
+.grid {
+  display: grid;
+  gap: 24px
+}
+
+.g3 {
+  grid-template-columns: repeat(3, 1fr)
+}
+
+.g4 {
+  grid-template-columns: repeat(4, 1fr)
+}
+
+.card {
+  display: block;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow: 0 3px 14px rgba(38, 84, 116, .07);
+  overflow: hidden;
+  position: relative;
+  transition: transform .3s, box-shadow .3s
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(38, 84, 116, .18)
+}
+
+.card>img {
+  width: 100%;
+  height: auto;
+  transition: transform .5s
+}
+
+.card-img {
+  overflow: hidden
+}
+
+.card-img img {
+  width: 100%;
+  height: auto;
+  transition: transform .5s
+}
+
+.card:hover .card-img img,
+.card:hover>img {
+  transform: scale(1.05)
+}
+
+/* etichetta a cavallo del bordo foto: metà sulla foto, metà sul box bianco */
+
+.pill {
+  display: block;
+  width: fit-content;
+  position: relative;
+  z-index: 2;
+  height: 32px;
+  line-height: 32px;
+  margin: -16px 0 0 16px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12)
+}
+
+.pill.sm {
+  height: 28px;
+  line-height: 28px;
+  margin: -14px 0 0 14px;
+  padding: 0 13px;
+  font-size: 12.5px
+}
+
+.c-mare {
+  background: #2b86c5;
+  color: #fff
+}
+
+.c-food {
+  background: #e0902a;
+  color: #fff
+}
+
+.c-cultura {
+  background: #b0614b;
+  color: #fff
+}
+
+.c-natura {
+  background: #4a9a5b;
+  color: #fff
+}
+
+.card p {
+  padding: 8px 16px 16px;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--text)
+}
+
+.card h3 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--blue);
+  padding: 12px 16px 0
+}
+
+.card h3+p {
+  padding: 6px 16px 0;
+  font-size: 14.5px;
+  line-height: 1.45
+}
+
+.meta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 16px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000
+}
+
+.meta .ico {
+  width: 16px;
+  height: 16px
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px
+}
+
+.meta .go {
+  margin-left: auto;
+  color: var(--gold-d);
+  font-size: 17px
+}
+
+/* ---------- hero ---------- */
+
+.page-hero {
+  position: relative;
+  min-height: var(--hero-h);
+  padding: 0 var(--edge);
+  display: flex;
+  align-items: center
+}
+
+.page-hero.classic {
+  --edge: var(--edge-classic)
+}
+
+.page-hero .txt {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  padding: 30px 0;
+  /* testo scuro + alone chiaro: si legge anche sopra la foto */
+  text-shadow: 0 0 14px rgba(245, 242, 234, .95), 0 0 4px rgba(245, 242, 234, .9)
+}
+
+.page-hero .txt>span:not(.eyebrow) b {
+  white-space: nowrap
+}
+
+.page-hero .lead {
+  margin-bottom: 8px;
+  color: #16384f
+}
+
+.page-hero .eyebrow {
+  color: #16384f
+}
+
+.page-hero h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  margin: 2px 0 12px;
+  color: #12324a
+}
+
+.page-hero .img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 64%;
+  -webkit-mask: var(--wave-hero) 0 0/100% 100% no-repeat;
+  mask: var(--wave-hero) 0 0/100% 100% no-repeat
+}
+
+.page-hero .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1440/594;
+  overflow: hidden
+}
+
+.home-hero>img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.home-hero .fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(228, 240, 247, .92), rgba(228, 240, 247, .5) 45%, transparent 70%)
+}
+
+.home-hero .txt {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 var(--edge);
+  color: #12324a
+}
+
+.home-hero .lead,
+.home-hero .eyebrow {
+  color: #16384f
+}
+
+.home-hero .txt>* {
+  max-width: 520px
+}
+
+.home-hero h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  margin: 2px 0 12px
+}
+
+/* ---------- home ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: .7fr 1.7fr;
+  gap: 44px;
+  align-items: center
+}
+
+.split .h2 {
+  margin-bottom: 12px
+}
+
+.split p.lead {
+  margin-bottom: 20px
+}
+
+.cards-in .card-img {
+  aspect-ratio: 16/10
+}
+
+.band .cards-in .card-img {
+  aspect-ratio: 4/3
+}
+
+.cards-in .card-img img {
+  height: 100%;
+  object-fit: cover
+}
+
+.cards-in {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px
+}
+
+/* ---------- filtri ---------- */
+
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  margin: 10px 0 0;
+  border-radius: 12px;
+  background: var(--cream2);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #000;
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-bar .fpill {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+.fpill,
+.filter-bar select {
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: #000;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer
+}
+
+/* freccia personalizzata: più a sinistra, staccata dal bordo */
+
+.filter-bar select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center
+}
+
+/* ---------- carosello ---------- */
+
+/* ---------- banner "su misura" ---------- */
+
+.banner {
+  position: relative;
+  background: var(--band);
+  margin-top: var(--space);
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  overflow: hidden
+}
+
+.banner .img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  -webkit-mask: var(--wave-banner) 0 0/100% 100% no-repeat;
+  mask: var(--wave-banner) 0 0/100% 100% no-repeat
+}
+
+.banner .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center
+}
+
+.banner .in {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 30px;
+  align-items: center;
+  width: min(var(--wrap-max), calc(100% - 2 * var(--gutter)));
+  margin: 0 auto;
+  padding: 32px 0 32px 46%
+}
+
+.banner h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: 10px
+}
+
+.banner p {
+  font-family: var(--serif);
+  font-size: 15px;
+  max-width: 460px;
+  margin-bottom: 16px
+}
+
+.banner .map {
+  height: 170px;
+  background: var(--sicily) center/contain no-repeat
+}
+
+/* ---------- itinerari ---------- */
+.featured {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 30px;
+  width: 100%;
+  max-width: none;
+  height: 500px;
+  margin: var(--space) 0 0;
+  background: var(--cream2);
+  align-items: stretch;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.featured > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.featured .body {
+padding: 40px 65px 40px 90px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.featured .body > .eyebrow,
+.featured .body > h2,
+.featured .body > .sub,
+.featured .body > .meta,
+.featured .body > p.lead,
+.featured .body > .btn {
+  margin-left: 35px;
+}
+.featured .body .eyebrow {
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.featured .body h2 {
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.featured .body .sub {
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.featured .body .meta {
+  line-height: 1.4;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.featured .body p.lead {
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.featured .body .btn {
+  margin-top: 24px;
+}
+
+.featured .body .steps {
+  width: 100%;
+  margin-top: 42px;
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.featured .body .steps li {
+  flex: 1;
+  text-align: center;
+}
+.steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: center
+}
+
+.steps b {
+  display: block;
+  color: var(--blue);
+  font-size: 14.5px
+}
+
+.steps .ico {
+  width: 22px;
+  height: 22px;
+  margin: 0 auto 4px;
+  display: block;
+  color: var(--gold-d)
+}
+
+.why {
+  margin: 24px 24px 24px 0;
+  padding: 22px 22px;
+  background: var(--band);
+  font-size: 14.5px
+}
+
+.why h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 12px
+}
+
+.why li {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  line-height: 1.4
+}
+
+.why .ico {
+  width: 22px;
+  height: 22px;
+  color: var(--blue);
+  margin-top: 2px
+}
+
+.why b {
+  display: block;
+  color: var(--blue)
+}
+
+/* ---------- città ---------- */
+
+.city-cols {
+  margin-top: var(--space)
+}
+
+.city-cols>div+div {
+  margin-top: var(--space)
+}
+
+.city-cols h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: 12px
+}
+
+.city-cols p {
+  font-family: var(--serif);
+  font-size: 15px;
+  margin-bottom: 12px
+}
+
+/* La città: testo a sinistra, parole chiave a destra */
+
+.city-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: stretch
+}
+
+.city-text p {
+  max-width: 70ch
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px
+}
+
+.facts>div {
+  padding: 18px 24px;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow: 0 3px 14px rgba(38, 84, 116, .07);
+  white-space: nowrap
+}
+
+.facts b {
+  font-size: 18px;
+  color: var(--blue)
+}
+
+/* Le attrazioni principali: sotto, su due colonne; il testo è alto quanto la foto */
+.city-cols>div:last-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 80px)
+}
+
+.city-cols>div:last-child h2 {
+  grid-column: 1/-1
+}
+
+.attr {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 22px;
+  align-items: stretch;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line)
+}
+
+.attr img {
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 2px
+}
+
+.attr>div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center
+}
+
+.attr b {
+  display: block;
+  font-size: 19px;
+  color: #2d3f4c
+}
+
+.attr span {
+  font-size: 15.5px;
+  font-family: var(--serif)
+}
+
+.food-band {
+  position: relative;
+  margin-top: var(--space);
+  background: var(--band);
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  overflow: hidden
+}
+
+.food-band .img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 36%;
+  -webkit-mask: var(--wave-banner) 0 0/100% 100% no-repeat;
+  mask: var(--wave-banner) 0 0/100% 100% no-repeat
+}
+
+.food-band .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.food-band .in {
+  position: relative;
+  z-index: 2;
+  width: min(var(--wrap-max), calc(100% - 2 * var(--gutter)));
+  margin: 0 auto;
+  padding: 32px 0 32px 40%;
+  box-sizing: border-box;
+}
+
+.food-band h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: 10px
+}
+
+.food-band p {
+  font-family: var(--serif);
+  font-size: 15px;
+  margin-bottom: 10px;
+  max-width: 640px
+}
+
+/* ---------- menu e filtri solo CSS (nessun JS) ---------- */
+
+.menu-check {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0
+}
+
+.menu-check:focus-visible+.menu-toggle {
+  outline: 3px solid var(--gold)
+}
+
+.fpill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none
+}
+
+.fpill:has(input:checked) {
+  background: var(--blue);
+  color: #fff
+}
+
+.fpill:has(input:focus-visible) {
+  outline: 3px solid var(--gold)
+}
+
+body:has(#c-mare:checked) .exp-card:not([data-cat="mare"]) {
+  display: none
+}
+
+body:has(#c-food:checked) .exp-card:not([data-cat="food"]) {
+  display: none
+}
+
+body:has(#c-cultura:checked) .exp-card:not([data-cat="cultura"]) {
+  display: none
+}
+
+body:has(#fDays option[value="short"]:checked) .it-card:not([data-dur="short"]) {
+  display: none
+}
+
+body:has(#fDays option[value="mid"]:checked) .it-card:not([data-dur="mid"]) {
+  display: none
+}
+
+body:has(#fDays option[value="long"]:checked) .it-card:not([data-dur="long"]) {
+  display: none
+}
+
+body:has(#fType option[value="Cultura"]:checked) .it-card:not([data-type="Cultura"]) {
+  display: none
+}
+
+body:has(#fType option[value="Mare"]:checked) .it-card:not([data-type="Mare"]) {
+  display: none
+}
+
+body:has(#fType option[value="Natura"]:checked) .it-card:not([data-type="Natura"]) {
+  display: none
+}
+
+body:has(#fType option[value="Borghi"]:checked) .it-card:not([data-type="Borghi"]) {
+  display: none
+}
+
+body:has(#fType option[value="Classico"]:checked) .it-card:not([data-type="Classico"]) {
+  display: none
+}
+
+body:has(#fZone option[value="occidentale"]:checked) .it-card:not([data-zone~="occidentale"]) {
+  display: none
+}
+
+body:has(#fZone option[value="orientale"]:checked) .it-card:not([data-zone~="orientale"]) {
+  display: none
+}
+
+body:has(#fZone option[value="centrale"]:checked) .it-card:not([data-zone~="centrale"]) {
+  display: none
+}
+
+.mapband {
+  background: transparent;
+  padding: 40px 0 48px;
+  margin-top: var(--space);
+}
+
+.mapband h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: 14px
+}
+
+.mapband .m {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center
+}
+
+/* la foto della mappa si vede intera, senza tagli: altezza automatica */
+
+.mapband .m img {
+  display: block;
+  width: 80%;
+  height: auto
+}
+
+.back-link {
+  display: inline-block;
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  border-bottom: 1px solid var(--blue)
+}
+
+.exp-detail {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 40px;
+  margin-top: var(--space);
+  align-items: start
+}
+
+.exp-detail>div:first-child {
+  max-width: 70ch
+}
+
+.exp-detail h2,
+.gallery-sec h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: 14px
+}
+
+.exp-detail p {
+  font-family: var(--serif);
+  font-size: 15px;
+  margin-bottom: 12px
+}
+
+.info-box {
+  background: var(--band);
+  padding: 20px;
+  border-radius: 3px;
+  font-size: 13.5px
+}
+
+.info-box h3 {
+  font-size: 17px;
+  margin-bottom: 14px
+}
+
+.info-box li {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  line-height: 1.35
+}
+
+.info-box .ico {
+  width: 22px;
+  height: 22px;
+  color: var(--blue);
+  margin-top: 2px
+}
+
+.info-box b {
+  display: block;
+  color: var(--blue);
+  font-size: 12.5px
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 3px
+}
+
+.gallery-sec {
+  margin-top: var(--space)
+}
+
+/* ---------- stili prima inline, ora qui ---------- */
+
+.sprite {
+  position:absolute;
+  width:0;
+  height:0
+}
+
+.steps li {
+  list-style:none;
+  flex:1
+}
+
+.h2.mb26 {
+  margin-bottom:26px
+}
+
+.lead.mt12 {
+  margin-top:12px
+}
+
+.card h3.pb14 {
+  padding-bottom:14px
+}
+
+.grid.gap30 {
+  row-gap:30px
+}
+
+.grid.gap34 {
+  row-gap:34px
+}
+
+/* mappe delle città: immagine di sfondo */
+
+/* ---------- responsive ---------- */
+
+@media(max-width:960px) {
+  .site-header {
+    grid-template-columns: 1fr auto
+  }
+
+  .menu-toggle {
+    display: block
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line)
+  }
+
+  .menu-check:checked~.main-nav {
+    display: flex
+  }
+
+  .page-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    padding-top: 20px
+  }
+
+  .page-hero .img {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    -webkit-mask: none;
+    mask: none;
+    order: 2;
+    border-radius: 4px
+  }
+
+  .g3,
+  .g4,
+  .cards-in {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .split,
+  .banner .in,
+  .city-intro,
+  .city-cols>div:last-child {
+    grid-template-columns: 1fr
+  }
+
+  .attr {
+    grid-template-columns: 120px 1fr
+  }
+
+  .attr img {
+    width: 120px;
+    height: 90px
+  }
+
+  .banner .img,
+  .food-band .img {
+    position: relative;
+    width: 100%;
+    height: 170px;
+    -webkit-mask: none;
+    mask: none
+  }
+
+  .banner,
+  .food-band {
+    display: block
+  }
+
+  .banner .in {
+  padding: 24px 0;
+}
+
+.food-band .in {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 24px 24px;
+  box-sizing: border-box;
+}
+
+  .banner .map {
+    display: none
+  }
+
+  .why {
+    margin: 0 24px 24px
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    justify-items: center
+  }
+
+  .footer-brand {
+    justify-self: center
+  }
+
+  .footer-links {
+    gap: 28px
+  }
+}
+
+@media(max-width:960px) {
+  .exp-detail {
+    grid-template-columns: 1fr
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr
+  }
+}
+
+@media(max-width:600px) {
+  .gallery {
+    grid-template-columns: 1fr
+  }
+
+  .g3,
+  .g4,
+  .cards-in {
+    grid-template-columns: 1fr
+  }
+
+  .home-hero {
+    height: 330px;
+    aspect-ratio: auto
+  }
+
+  /* sul telefono la descrizione sopra la foto si nasconde */
+  .page-hero .lead,
+  .home-hero .lead {
+    display: none
+  }
+
+  .sec-head {
+    display: block
+  }
+
+  .sec-head .link-arrow {
+    display: inline-block;
+    margin-top: 10px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto
+  }
+
+  * {
+    transition: none !important
+  }
+}
+
+/* ---------- foto con la forma a onda già dentro il PNG ---------- */
+
+/* Tutte le hero interne mantengono il taglio a onda,
+   indipendentemente dal tipo di immagine */
+
+.page-hero .img.baked {
+  width: 74%;
+  -webkit-mask: var(--wave-hero) 0 0/100% 100% no-repeat;
+  mask: var(--wave-hero) 0 0/100% 100% no-repeat;
+}
+.page-hero .img.baked img {
+  object-fit: cover;
+  object-position: right center
+}
+
+.banner .img.baked {
+  width: 40%;
+  -webkit-mask: none;
+  mask: none
+}
+
+/* nelle pagine città le foto restano ritagliate in modo uniforme */
+
+#esperienze .card-img {
+  aspect-ratio: 16/10
+}
+
+#esperienze .card-img img {
+  height: 100%;
+  object-fit: cover
+}
+
+/* foto non ancora disponibile: riquadro neutro che mantiene l'allineamento */
+
+/* pagine città: niente sbordamenti */
+.city-cols>div {
+  min-width: 0
+}
+
+/* telefono: le foto con onda già nel PNG occupano tutta la larghezza, e il testo sull'hero della home resta leggibile */
+
+@media (max-width: 960px) {
+  .page-hero .img,
+  .page-hero .img.baked,
+  .banner .img.baked {
+    width: 100%;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero .fade {
+    background: linear-gradient(180deg, rgba(228, 240, 247, .78), rgba(228, 240, 247, .42))
+  }
+
+  .food-band .in {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+.food-band .in h2,
+.food-band .in p {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  overflow-wrap: break-word;
+}
+}
+
+/* giorni dell'itinerario: uno sotto l'altro quando lo spazio si restringe */
+@media (max-width: 1200px) {
+  .steps {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left
+  }
+
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px
+  }
+
+  .steps .ico {
+    margin: 0
+  }
+}
+
+
+/* =========================================================
+   REVISIONE LAYOUT — SICILIA DA SCOPRIRE
+   Hero a tutta larghezza, tutti gli altri contenuti rientrati
+   ========================================================= */
+
+/* HERO PRINCIPALE HOME: riduzione altezza */
+.home-hero {
+    aspect-ratio: 1440 / 470;
+}
+
+/* HERO PAGINE INTERNE: Destinazioni, Esperienze, Itinerari */
+:root {
+    --hero-h: clamp(280px, 30vw, 460px);
+}
+
+/* Margini laterali dei banner */
+.banner {
+    margin-left: var(--gutter);
+    margin-right: var(--gutter);
+    border-radius: 3px;
+}
+
+/* La fascia cucina occupa tutta la larghezza */
+.food-band {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+}
+
+/* Anche le bande colorate devono essere rientrate */
+.band {
+    margin-left: var(--gutter);
+    margin-right: var(--gutter);
+    border-radius: 3px;
+}
+
+/* =========================================================
+   ITINERARI — RIQUADRO LATERALE
+   ========================================================= */
+
+.why {
+    margin: 14px 14px 14px 0;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: center;
+    min-height: 0;
+    text-align: center;
+}
+
+/* Nasconde "Perché scegliere questo itinerario?" */
+.why h3 {
+    display: none;
+}
+
+/* Contenuto centrato e meno ingombrante */
+.why ul {
+    width: 100%;
+    max-width: 290px;
+    margin: 0 auto;
+}
+
+/* Allineamento delle quattro voci */
+.why li {
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.why li:last-child {
+    margin-bottom: 0;
+}
+
+.why .ico {
+    flex: 0 0 22px;
+    margin-top: 0;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 960px) {
+
+    .home-hero {
+        aspect-ratio: auto;
+        height: 300px;
+    }
+
+   .banner,
+.band {
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.food-band {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+    .featured {
+        width: calc(100% - 36px);
+    }
+
+    .why {
+        margin: 0 16px 18px;
+        padding: 14px 16px;
+    }
+
+    .why ul {
+        max-width: 440px;
+    }
+}
+
+/* =========================================================
+   SMARTPHONE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .home-hero {
+        height: 270px;
+    }
+
+    .banner,
+.band {
+    margin-left: 14px;
+    margin-right: 14px;
+}
+
+.food-band {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+    .featured {
+        width: calc(100% - 28px);
+    }
+
+    .why {
+        margin: 0 12px 14px;
+    }
+}
+/* TABLET */
+@media (min-width: 961px) and (max-width: 1200px) {
+  .page-hero .img,
+  .page-hero .img.baked {
+    width: 56%;
+  }
+
+  .page-hero .content {
+    max-width: 44%;
+  }
+}
+
+
+/* =========================================================
+   UNIFORMITÀ LARGHEZZA CONTENUTI — SICILIA DA SCOPRIRE
+   Allinea le sezioni al contenitore della pagina Destinazioni
+========================================================= */
+
+/* Contenitore centrale di tutte le pagine */
+.wrap,
+.wrap.wrap-classic {
+  width: min(1252px, calc(100% - 96px));
+  max-width: 1252px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+
+
+/* Adattamento per tablet */
+@media (max-width: 900px) {
+  .wrap,
+  .wrap.wrap-classic {
+    width: calc(100% - 48px);
+  }
+}
+
+
+
+/* =========================================================
+   HOMEPAGE — BANNER UNICO ESPERIENZE
+========================================================= */
+
+.experience-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+  min-height: 310px;
+  margin: var(--space) var(--gutter) 0;
+  background: var(--band);
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.experience-banner-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 43%;
+  -webkit-mask: var(--wave-banner) 0 0/100% 100% no-repeat;
+  mask: var(--wave-banner) 0 0/100% 100% no-repeat;
+}
+
+.experience-banner-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.experience-banner-content {
+  grid-column: 2;
+  padding: 38px 7% 38px 5%;
+}
+
+.experience-banner-content h2 {
+  margin-bottom: 12px;
+}
+
+.experience-banner-content .lead {
+  max-width: 500px;
+  margin-bottom: 20px;
+}
+
+.experience-banner-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.experience-banner .btn {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.experience-banner:hover .btn {
+  background: #f6d576;
+}
+
+/* TABLET */
+@media (max-width: 960px) {
+  .experience-banner {
+    grid-template-columns: 1fr;
+    padding-bottom: 10px;
+  }
+
+  .experience-banner-img {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .experience-banner-content {
+    grid-column: 1;
+    padding: 28px 32px;
+  }
+}
+
+/* SMARTPHONE */
+@media (max-width: 600px) {
+  .experience-banner {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+
+  .experience-banner-img {
+    height: 180px;
+  }
+
+  .experience-banner-content {
+    padding: 24px 20px 28px;
+  }
+}
+/* =========================================================
+   HOMEPAGE — BANNER ESPERIENZE A TUTTA LARGHEZZA
+========================================================= */
+
+.experience-banner {
+  width: 100%;
+  margin: var(--space) 0 0;
+  border-radius: 0;
+  min-height: 340px;
+  grid-template-columns: 40% 60%;
+}
+
+.experience-banner-img {
+  width: 40%;
+}
+
+.experience-banner-content {
+  padding: 45px 7% 45px 6%;
+}
+
+.experience-banner-content h2 {
+  white-space: nowrap;
+  margin-bottom: 18px;
+}
+
+.experience-banner-content .lead {
+  max-width: 680px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+/* TABLET */
+@media (max-width: 960px) {
+  .experience-banner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .experience-banner-img {
+    width: 100%;
+    height: 260px;
+  }
+
+  .experience-banner-content {
+    padding: 32px 5%;
+  }
+
+  .experience-banner-content h2 {
+    white-space: normal;
+  }
+}
+
+/* SMARTPHONE */
+@media (max-width: 600px) {
+  .experience-banner-img {
+    height: 190px;
+  }
+
+  .experience-banner-content {
+    padding: 26px 20px 30px;
+  }
+
+  .experience-banner-content h2 {
+    font-size: 30px;
+  }
+}
+/* =========================================================
+   BANNER ITINERARI — A TUTTA LARGHEZZA
+========================================================= */
+
+.banner {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.banner .in {
+  width: min(1252px, calc(100% - 96px));
+  max-width: 1252px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* BANNER ITINERARI - TESTI PIU' LARGHI E SPOSTATI A SINISTRA */
+
+.banner .in {
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: 12px;
+ padding-left: 33%;
+}
+
+.banner .in > div:first-child {
+  max-width: 100%;
+}
+
+.banner h2 {
+  max-width: 900px;
+  white-space: normal;
+  margin-bottom: 12px;
+}
+
+.banner p {
+  max-width: 850px;
+  width: 100%;
+}
+
+/* Adattamento tablet e smartphone */
+@media (max-width: 960px) {
+  .banner .in {
+    padding-left: 0;
+  }
+
+  .banner h2,
+  .banner p {
+    max-width: 100%;
+  }
+}
+/* =========================================================
+   ITINERARIO IN EVIDENZA — LARGHEZZA DESKTOP E RESPONSIVE
+========================================================= */
+
+/* DESKTOP */
+@media (min-width: 961px) {
+  .featured {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    height: 500px;
+    grid-template-columns: 40% 1fr;
+  }
+}
+
+/* TABLET */
+@media (max-width: 960px) {
+  .featured {
+    width: calc(100% - 48px);
+    height: auto;
+    grid-template-columns: 1fr;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 0;
+  }
+
+  .featured > img {
+    width: 100%;
+    height: 260px;
+    min-height: 260px;
+    object-fit: cover;
+  }
+
+  .featured .body {
+    padding: 28px 24px;
+    margin: 0;
+  }
+
+  
+}
+
+/* SMARTPHONE */
+@media (max-width: 600px) {
+  .featured {
+    width: calc(100% - 28px);
+  }
+
+  .featured .body .steps {
+    margin-left: 35px;
+    width: calc(100% - 35px);
+    padding-left: 0;
+    padding-right: 0;
+    align-items: flex-start;
+  }
+
+  .featured .body .steps li {
+    width: 100%;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .featured .body .steps li .ico {
+    margin: 0;
+  }
+}

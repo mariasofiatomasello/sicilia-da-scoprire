@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sicilia da Scoprire: destinazioni, esperienze e itinerari.">
+  <title>Home | Sicilia da Scoprire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="cal" viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="15" rx="2" />
+        <path d="M4 10h16M9 3v4M15 3v4" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
+      </symbol>
+      <symbol id="compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+      </symbol>
+      <symbol id="route" viewBox="0 0 24 24">
+        <circle cx="6" cy="18" r="2" />
+        <circle cx="18" cy="6" r="2" />
+        <path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" />
+      </symbol>
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7" />
+      </symbol>
+      <symbol id="tag" viewBox="0 0 24 24">
+        <path d="M3 12V4h8l10 10-8 8z" />
+        <circle cx="7.5" cy="8.5" r="1" />
+      </symbol>
+    </defs>
+  </svg>
+  <header class="site-header">
+    <a href="index.html" class="brand"><span class="dot"></span>SICILIA</a>
+    <input type="checkbox" id="menuCheck" class="menu-check" aria-label="Apri il menu"><label for="menuCheck"
+      class="menu-toggle" aria-hidden="true">☰</label>
+    <nav class="main-nav" id="mainNav"><a href="index.html" class="active">Home</a><a
+        href="destinazioni.html">Destinazioni</a><a href="esperienze.html">Esperienze</a><a
+        href="itinerari.html">Itinerari</a></nav>
+  </header>
+  <main>
+    <section>
+      <div class="home-hero"><img src="Img/home/1.png" alt="Costa siciliana" fetchpriority="high">
+        <div class="fade"></div>
+        <div class="txt"><span class="eyebrow">Un'isola da vivere</span>
+          <h1>La Sicilia,<br>tutta da vivere</h1>
+          <p class="lead">Mare, città, borghi, sapori e paesaggi: scopri un'isola che cambia a ogni curva e resta nel
+            cuore.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section">
+      <div class="sec-head">
+        <div><span class="eyebrow">Destinazioni</span>
+          <h2>Città, borghi, mare e natura</h2>
+        </div><a class="link-arrow" href="destinazioni.html">Scopri tutte le destinazioni ↗</a>
+      </div>
+      <div class="grid g4"><a class="card" href="citta/palermo.html"><img src="Img/home/2.png" alt="Palermo"
+            loading="lazy"><span class="pill">Palermo</span></a><a class="card" href="citta/catania.html"><img
+            src="Img/home/3.png" alt="Catania"
+            loading="lazy"><span class="pill">Catania</span></a><a class="card" href="citta/messina.html"><img
+            src="Img/home/4.png" alt="Messina"
+            loading="lazy"><span class="pill">Messina</span></a><a class="card" href="citta/agrigento.html"><img
+            src="Img/home/5.png" alt="Agrigento"
+            loading="lazy"><span class="pill">Agrigento</span></a>
+          </div>
+    </section>
+   <section class="experience-banner">
+  <div class="experience-banner-img">
+  <img src="Img/home/7.png" alt="Cooking class in Sicilia" loading="lazy">
+  </div>
+
+  <div class="experience-banner-content">
+    <h2 class="h2">Sicilia da vivere, non solo da visitare</h2>
+
+    <p class="lead">
+      Dalle escursioni sull'Etna alle cooking class, dalla gita in barca alle degustazioni:
+      scegli l'esperienza che fa per te.
+    </p>
+
+    <span class="btn">Scopri le esperienze ↗</span>
+  </div>
+
+  <a class="experience-banner-link" href="esperienze.html"
+     aria-label="Scopri tutte le esperienze in Sicilia"></a>
+</section>
+    <section class="wrap section">
+      <div class="split">
+        <div><span class="eyebrow">Itinerari</span>
+          <h2 class="h2">Percorsi pensati<br>per te</h2>
+          <p class="lead mt12">Dalle città d'arte ai borghi sul mare: itinerari già pronti da seguire
+            o da personalizzare.</p><a class="link-arrow" href="itinerari.html">Scopri gli itinerari →</a>
+        </div>
+        <div class="cards-in"><a class="card" href="itinerari.html">
+            <div class="card-img"><img
+                src="Img/home/9.png"
+                alt="48 ore a Palermo" loading="lazy"></div>
+            <h3 class="pb14">48 ore a Palermo</h3>
+          </a><a class="card" href="itinerari.html">
+            <div class="card-img"><img
+                src="Img/home/10.png"
+                alt="Tra mare e vulcano" loading="lazy"></div>
+            <h3 class="pb14">Tra mare e vulcano</h3>
+          </a><a class="card" href="itinerari.html">
+            <div class="card-img"><img
+                src="Img/home/11.png"
+                alt="Sicilia barocca" loading="lazy"></div>
+            <h3 class="pb14">Sicilia barocca</h3>
+          </a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span></span>
+    <nav class="footer-links"><a href="#">Privacy</a><a href="#">Informazioni</a><a href="#">Contatti</a></nav>
+    <div class="footer-brand"><span class="dot"></span>
+      <div>SICILIA<small>Da scoprire</small></div>
+    </div>
+  </footer>
+</body>
+
+</html>

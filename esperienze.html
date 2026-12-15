@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sicilia da Scoprire: destinazioni, esperienze e itinerari.">
+  <title>Esperienze | Sicilia da Scoprire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="cal" viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="15" rx="2" />
+        <path d="M4 10h16M9 3v4M15 3v4" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
+      </symbol>
+      <symbol id="compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+      </symbol>
+      <symbol id="route" viewBox="0 0 24 24">
+        <circle cx="6" cy="18" r="2" />
+        <circle cx="18" cy="6" r="2" />
+        <path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" />
+      </symbol>
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7" />
+      </symbol>
+      <symbol id="tag" viewBox="0 0 24 24">
+        <path d="M3 12V4h8l10 10-8 8z" />
+        <circle cx="7.5" cy="8.5" r="1" />
+      </symbol>
+    </defs>
+  </svg>
+  <header class="site-header">
+    <a href="index.html" class="brand"><span class="dot"></span>SICILIA</a>
+    <input type="checkbox" id="menuCheck" class="menu-check" aria-label="Apri il menu"><label for="menuCheck"
+      class="menu-toggle" aria-hidden="true">☰</label>
+    <nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="destinazioni.html">Destinazioni</a><a
+        href="esperienze.html" class="active">Esperienze</a><a href="itinerari.html">Itinerari</a></nav>
+  </header>
+  <main>
+    <section>
+      <div class="page-hero">
+        <div class="txt"><span class="eyebrow">Esperienze</span>
+          <h1>La Sicilia,<br>un'esperienza da<br>vivere.</h1>
+          <p class="lead">Esplora la Sicilia tra paesaggi, tradizioni, sapori e avventure indimenticabili.</p>
+        </div>
+        <div class="img baked"><img
+            src="Img/esperienze/1.png"
+            alt="Kayak in Sicilia" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section class="wrap wrap-classic">
+      <div class="filter-bar"><span>Filtra per</span><label class="fpill"><input type="radio" name="cat" id="c-all"
+            checked>Tutte</label><label class="fpill"><input type="radio" name="cat" id="c-mare">Mare</label><label
+          class="fpill"><input type="radio" name="cat" id="c-food">Food &amp; Wine</label><label class="fpill"><input
+            type="radio" name="cat" id="c-cultura">Cultura</label></div>
+    </section>
+    <section class="wrap wrap-classic section">
+      <div class="sec-head">
+        <h2>Le esperienze più amate</h2><a class="link-arrow" href="esperienze.html">Vedi tutte le esperienze ↗</a>
+      </div>
+      <div class="grid g4 gap30">
+        <article class="card exp-card" data-cat="mare">
+          <div class="card-img"><img
+              src="Img/esperienze/2.png"
+              alt="Gita in barca alle grotte" loading="lazy"></div><span class="pill sm c-mare">Mare</span>
+          <h3>Giro in barca ad isola bella</h3>
+          <p>Calette e grotte marine da scoprire dal mare.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>3 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Taormina</span></div>
+        </article>
+        <article class="card exp-card" data-cat="food">
+          <div class="card-img"><img
+              src="Img/esperienze/3.png"
+              alt="Cooking class siciliana" loading="lazy"></div><span class="pill sm c-food">Food &amp; Wine</span>
+          <h3>Cooking class</h3>
+          <p>Scopri i sapori siciliani preparando piatti tipici.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>4 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Palermo</span></div>
+        </article>
+        <article class="card exp-card" data-cat="cultura">
+          <div class="card-img"><img
+              src="Img/esperienze/4.png"
+              alt="Visita al teatro antico" loading="lazy"></div><span class="pill sm c-cultura">Cultura</span>
+          <h3>Visita al teatro greco</h3>
+          <p>Antico teatro con vista sull'Etna e sul mare.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>3 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Taormina</span></div>
+        </article>
+        <article class="card exp-card" data-cat="food">
+          <div class="card-img"><img
+              src="Img/esperienze/5.png"
+              alt="Aperitivo al tramonto" loading="lazy"></div><span class="pill sm c-food">Food &amp; Wine</span>
+          <h3>Aperitivo al tramonto</h3>
+          <p>Vini e sapori e tradizioni del territorio.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>1 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Marzamemi</span></div>
+        </article>
+
+        <article class="card exp-card" data-cat="mare">
+          <div class="card-img"><a href="esperienza-quad-etna.html"><img
+              src="Img/esperienze/6.png"
+              alt="Tour in quad" loading="lazy"></a></div><span class="pill sm c-mare">Mare</span>
+          <h3>Tour in quad Etna</h3>
+          <p>Avventura in quad tra vulcani e panorami.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>1 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Etna</span></div>
+        </article>
+        <article class="card exp-card" data-cat="food">
+          <div class="card-img"><img
+              src="Img/esperienze/7.png"
+              alt="Snorkeling a Favignana" loading="lazy"></div><span class="pill sm c-food">Food &amp; Wine</span>
+          <h3>Snorkeling a Favignana</h3>
+          <p>Trekking tra crateri boschi e natura.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>6 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Favignana</span></div>
+        </article>
+        <article class="card exp-card" data-cat="cultura">
+          <div class="card-img"><img
+              src="Img/esperienze/8.png"
+              alt="Tour dei Mercati" loading="lazy"></div><span class="pill sm c-cultura">Cultura</span>
+          <h3>Tour dei mercati</h3>
+          <p>Tra i colori profumati e tradizioni.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>3 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Palermo</span></div>
+        </article>
+        <article class="card exp-card" data-cat="food">
+          <div class="card-img"><img
+              src="Img/esperienze/9.png"
+              alt="Aperitivo al tramonto" loading="lazy"></div><span class="pill sm c-food">Food &amp; Wine</span>
+          <h3>Escurzione in kayak</h3>
+          <p>Tra grotte marine e scogliere.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#clock" />
+              </svg>2 ore</span><span><svg class="ico">
+                <use href="#pin" />
+              </svg>Riserva dello zingaro</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div class="img"><img
+          src="Img/home/2.png"
+          alt="Cattedrale di Palermo" loading="lazy"></div>
+      <div class="in">
+        <div><span class="eyebrow">Itinerari</span><h2>Pronto a personalizzare<br>il tuo viaggio?</h2><p>Esplora la Sicilia tappa dopo tappa, tra paesaggi mozzafiato, borghi caratteristici, sapori locali e luoghi tutti da scoprire.</p>
+          <a class="btn" href="itinerari.html">Scopri gli itinerari ↗</a>
+        </div>
+        <div class="map" role="img" aria-label="Sagoma della Sicilia"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span></span>
+    <nav class="footer-links"><a href="#">Privacy</a><a href="#">Informazioni</a><a href="#">Contatti</a></nav>
+    <div class="footer-brand"><span class="dot"></span>
+      <div>SICILIA<small>Da scoprire</small></div>
+    </div>
+  </footer>
+</body>
+
+</html>

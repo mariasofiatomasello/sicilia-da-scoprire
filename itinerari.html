@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sicilia da Scoprire: destinazioni, esperienze e itinerari.">
+  <title>Itinerari | Sicilia da Scoprire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="cal" viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="15" rx="2" />
+        <path d="M4 10h16M9 3v4M15 3v4" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
+      </symbol>
+      <symbol id="compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+      </symbol>
+      <symbol id="route" viewBox="0 0 24 24">
+        <circle cx="6" cy="18" r="2" />
+        <circle cx="18" cy="6" r="2" />
+        <path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" />
+      </symbol>
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7" />
+      </symbol>
+      <symbol id="tag" viewBox="0 0 24 24">
+        <path d="M3 12V4h8l10 10-8 8z" />
+        <circle cx="7.5" cy="8.5" r="1" />
+      </symbol>
+    </defs>
+  </svg>
+  <header class="site-header">
+    <a href="index.html" class="brand"><span class="dot"></span>SICILIA</a>
+    <input type="checkbox" id="menuCheck" class="menu-check" aria-label="Apri il menu"><label for="menuCheck"
+      class="menu-toggle" aria-hidden="true">☰</label>
+    <nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="destinazioni.html">Destinazioni</a><a
+        href="esperienze.html">Esperienze</a><a href="itinerari.html" class="active">Itinerari</a></nav>
+  </header>
+  <main>
+    <section>
+      <div class="page-hero">
+        <div class="txt"><span class="eyebrow">Itinerari</span>
+          <h1>La tua prossima<br>meta</h1>
+          <p class="lead">Vivi la Sicilia tra arte, natura, mare e sapori, scegliendo il tuo itinerario ideale.</p>
+        </div>
+        <div class="img baked"><img
+            src="Img/itinerari/1.png"
+            alt="Costa di Taormina" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section class="wrap">
+      <div class="filter-bar"><span>Filtra per</span><select id="fDays" aria-label="Durata">
+          <option value="">Durata</option>
+          <option value="short">1–3 giorni</option>
+          <option value="mid">4–5 giorni</option>
+          <option value="long">6 giorni o più</option>
+        </select><select id="fZone" aria-label="Zona">
+          <option value="">Zona</option>
+          <option value="occidentale">Sicilia occidentale</option>
+          <option value="orientale">Sicilia orientale</option>
+          <option value="centrale">Sicilia centrale</option>
+        </select><select id="fType" aria-label="Tipo di viaggio">
+          <option value="">Tipo di viaggio</option>
+          <option value="Cultura">Cultura</option>
+          <option value="Mare">Mare</option>
+          <option value="Natura">Natura</option>
+          <option value="Borghi">Borghi</option>
+          <option value="Classico">Classico</option>
+        </select></div>
+    </section>
+    <section class="wrap section">
+      <div class="sec-head">
+        <h2>Itinerari in evidenza</h2><a class="link-arrow" href="itinerari.html">Vedi tutti gli itinerari ↗</a>
+      </div>
+      <div class="grid g4 gap30">
+        <article class="card it-card" data-days="3" data-dur="short" data-zone="occidentale" data-type="Cultura">
+          <div class="card-img"><img
+              src="Img/itinerari/2.png"
+              alt="Arte mercati e street food" loading="lazy"></div><span class="pill sm"> 2 giorni</span>
+          <h3>48 ore a Palermo</h3>
+          <p>Arte mercati e street food.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>2 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Palermo</span><span class="go">↗</span></div>
+        </article>
+        <article class="card it-card" data-days="5" data-dur="mid" data-zone="orientale" data-type="Cultura">
+          <div class="card-img"><img
+              src="Img/itinerari/3.png"
+              alt="Sicilia barocca" loading="lazy"></div><span class="pill sm"> 5 giorni</span>
+          <h3>Sicilia barocca</h3>
+          <p>Noto, Modica e Ragusa</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>5 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Cultura</span><span class="go">↗</span></div>
+        </article>
+        <article class="card it-card" data-days="4" data-dur="mid" data-zone="orientale" data-type="Natura">
+          <div class="card-img"><img
+              src="Img/itinerari/4.png"
+              alt="Tra mare e vulcano" loading="lazy"></div><span class="pill sm"> 5 giorni</span>
+          <h3>Tra mare e vulcano</h3>
+          <p>Costa orientale ed Etna</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>5 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Catania</span><span class="go">↗</span></div>
+        </article>
+        <article class="card it-card" data-days="7" data-dur="long" data-zone="occidentale orientale centrale"
+          data-type="Classico">
+          <div class="card-img"><img
+              src="Img/itinerari/2.png"
+              alt="Settimana in Sicilia" loading="lazy"></div><span class="pill sm"> 7 giorni</span>
+          <h3>Settimana in Sicilia</h3>
+          <p>Un viaggio tra le meraviglie dell'isola</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>7 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Classico</span><span class="go">↗</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="featured"><img
+        src="Img/itinerari/6.png"
+        alt="Sicilia barocca" loading="lazy">
+      <div class="body"><span class="eyebrow">Itinerario in evidenza</span>
+        <h2>Sicilia Barocca</h2>
+        <div class="sub">Noto, Modica e Ragusa</div>
+        <div class="meta"><span><svg class="ico">
+              <use href="#cal" />
+            </svg>5 giorni</span><span><svg class="ico">
+              <use href="#route" />
+            </svg>5 tappe</span><span><svg class="ico">
+              <use href="#compass" />
+            </svg>Cultura e food</span></div>
+        <p class="lead">Dalle escursioni sull'Etna alle cooking class, dalle gite in barda alle degustazioni scegli l'esperieza che fa per te.</p>
+        <a class="btn" href="citta/ragusa.html">Scopri l'itinerario ↗</a>
+        <ul class="steps">
+          <li><svg class="ico">
+              <use href="#pin" />
+            </svg><b>Giorno 1</b>Noto</li>
+          <li><svg class="ico">
+              <use href="#pin" />
+            </svg><b>Giorno 2</b>Modica</li>
+          <li><svg class="ico">
+              <use href="#pin" />
+            </svg><b>Giorno 3</b>Ragusa Ibla</li>
+          <li><svg class="ico">
+              <use href="#pin" />
+            </svg><b>Giorno 4</b>Scicli</li>
+          <li><svg class="ico">
+              <use href="#pin" />
+            </svg><b>Giorno 5</b>Punta Secca</li>
+        </ul>
+      </div>
+    </section>
+    <section class="wrap section">
+      <div class="sec-head">
+        <h2>Altri itinerari</h2>
+      </div>
+      <div class="grid g4">
+        <article class="card it-card" data-days="4" data-dur="mid" data-zone="occidentale" data-type="Mare">
+          <div class="card-img"><img
+              src="Img/itinerari/7.png"
+              alt="Isole Egadi" loading="lazy"></div>
+          <h3>Isole Egadi</h3>
+          <p>Mare cristallino e calette nascoste.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>2 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Mare</span></div>
+        </article>
+        <article class="card it-card" data-days="3" data-dur="short" data-zone="centrale" data-type="Natura">
+          <div class="card-img"><img
+              src="Img/itinerari/8.png"
+              alt="Natura e avventura" loading="lazy"></div>
+          <h3>Natura e avventura</h3>
+          <p>Trekking riserve naturali e vulcani</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>4 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Etna</span></div>
+        </article>
+        <article class="card it-card" data-days="6" data-dur="long" data-zone="orientale" data-type="Classico">
+          <div class="card-img"><img
+              src="Img/itinerari/9.png"
+              alt="Sicilia orientale" loading="lazy"></div>
+          <h3>Sicilia orientale</h3>
+          <p>Tra città, mare e tradizioni</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>6 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Catania</span></div>
+        </article>
+        <article class="card it-card" data-days="4" data-dur="mid" data-zone="centrale" data-type="Borghi">
+          <div class="card-img"><img
+              src="Img/itinerari/10.png"
+              alt="I borghi siciliani" loading="lazy"></div>
+          <h3>I borghi siciliani</h3>
+          <p>Piccoli paesi, grandi emozioni.</p>
+          <div class="meta"><span><svg class="ico">
+                <use href="#cal" />
+              </svg>5 giorni</span><span><svg class="ico">
+                <use href="#compass" />
+              </svg>Borghi</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span></span>
+    <nav class="footer-links"><a href="#">Privacy</a><a href="#">Informazioni</a><a href="#">Contatti</a></nav>
+    <div class="footer-brand"><span class="dot"></span>
+      <div>SICILIA<small>Da scoprire</small></div>
+    </div>
+  </footer>
+</body>
+
+</html>
